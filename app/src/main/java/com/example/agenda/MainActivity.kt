@@ -1,5 +1,6 @@
 package com.example.agenda
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
@@ -50,6 +51,9 @@ class MainActivity : AppCompatActivity() {
                         if(obj.getBoolean("estado")){
                             val codigo=obj.getString("codigo")
                             Toast.makeText(this, "Ingreso correcto", Toast.LENGTH_LONG).show()
+                            val f = Intent(this, ActivityContactos::class.java)
+                            f.putExtra("cod_persona",codigo)
+                            startActivity(f)
                         }
                         else{
                             Toast.makeText(this, obj.getString("mensaje"), Toast.LENGTH_LONG).show()
